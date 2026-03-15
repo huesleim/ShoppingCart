@@ -1,2 +1,2 @@
 # ShoppingCart
-Shopping cart mock apllication with REACT
+Shopping cart mock aplication with REACT
