@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 
-function Shop({ addToCart, handleIncrease, handleDecrease }) {
+function Shop({ addToCart, handleIncrease, handleDecrease, currentCart, quantities, setQuantities }) {
     const [products, setProducts] = useState([]);
-    const [quantities, setQuantities] = useState({});
+
 
     useEffect(() => {
         fetch("https://fakestoreapi.com/products/category/jewelery")
@@ -18,38 +18,38 @@ function Shop({ addToCart, handleIncrease, handleDecrease }) {
     }, []);
 
     const productsPopulate = () => {
-        const cartItem = currentCart.find((item) => item.id === product.id);
-        const qty = cartItem ? cartItem.qty : 0;
+        return products.map((product) => {
 
-        return products.map((product) => (
-            <div className="product-card" key={product.id}>
-                <img src={product.image} alt={product.title} />
-                <h3>{product.title}</h3>
-                <p>${product.price}</p>
-                <div className="handle-cart">
-                    <div className="qtt-picker">
-                        <button onClick={() => handleDecrease(product.id)}>
-                            -
-                        </button>
-                        <input
-                            type="text"
-                            value={quantities[product.id] ?? 0}
-                            readOnly
-                        />
-                        <button onClick={() => handleIncrease(product.id)}>
-                            +
+            return (
+                <div className="product-card" key={product.id}>
+                    <img src={product.image} alt={product.title} />
+                    <h3>{product.title}</h3>
+                    <p>${product.price}</p>
+                    <div className="handle-cart">
+                        <div className="qtt-picker">
+                            <button onClick={() => handleDecrease(product.id)}>
+                                -
+                            </button>
+                            <input
+                                type="text"
+                                value={quantities[product.id] ?? 0}
+                                readOnly
+                            />
+                            <button onClick={() => handleIncrease(product.id)}>
+                                +
+                            </button>
+                        </div>
+                        <button
+                            onClick={() =>
+                                addToCart(product, quantities[product.id])
+                            }
+                        >
+                            Add to Cart
                         </button>
                     </div>
-                    <button
-                        onClick={() =>
-                            addToCart(product, quantities[product.id])
-                        }
-                    >
-                        Add to Cart
-                    </button>
                 </div>
-            </div>
-        ));
+            );
+        });
     };
 
     return (

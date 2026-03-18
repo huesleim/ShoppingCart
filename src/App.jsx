@@ -7,6 +7,7 @@ import { Link, Routes, Route } from "react-router-dom";
 
 function App() {
     const [currentCart, setCart] = useState([]);
+    const [quantities, setQuantities] = useState({});
 
     const handleIncrease = (id) => {
         setQuantities((prev) => ({
@@ -58,9 +59,12 @@ function App() {
                     path="/shop"
                     element={
                         <Shop
+                            currentCart={currentCart}
                             handleIncrease={handleIncrease}
                             handleDecrease={handleDecrease}
                             addToCart={addToCart}
+                            quantities={quantities}
+                            setQuantities={setQuantities}
                         />
                     }
                 />
