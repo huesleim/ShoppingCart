@@ -7,36 +7,41 @@ import { Link, Routes, Route } from "react-router-dom";
 
 function App() {
     const [currentCart, setCart] = useState([]);
-    const [quantities, setQuantities] = useState({});
+    const [products, setProducts] = useState([]);
 
     const handleIncrease = (id) => {
-        setQuantities((prev) => ({
-            ...prev,
-            [id]: prev[id] + 1,
-        }));
+        setCart((prev) =>
+            prev.map((item) =>
+                item.id === id
+                    ? { ...item, quantity: item.quantity + 1 }
+                    : item,
+            ),
+        );
     };
 
     const handleDecrease = (id) => {
-        setQuantities((prev) => ({
-            ...prev,
-            [id]: Math.max(prev[id] - 1, 0),
-        }));
+        setCart((prev) =>
+            prev.map((item) =>
+                item.id === id
+                    ? { ...item, quantity: Math.max(item.quantity - 1, 0) }
+                    : item,
+            ),
+        );
     };
 
-    const addToCart = (product, qty) => {
-        setCart((prev) => {
-            const existing = prev.find((item) => item.id === product.id);
-            if (existing) {
-                return prev.map((item) =>
-                    item.id === product.id
-                        ? { ...item, qty: item.qty + qty }
-                        : item,
-                );
-            }
-            return [...prev, { ...product, qty }];
-        });
-    };
-
+const addToCart = (product, quantity) => {
+  setCart((prev) => {
+    const existing = prev.find((item) => item.id === product.id);
+    if (existing) {
+      return prev.map((item) =>
+        item.id === product.id
+          ? { ...item, quantity: item.quantity + quantity }
+          : item
+      );
+    }
+    return [...prev, { ...product, quantity }];
+  });
+};
     return (
         <div className="App">
             <nav>
@@ -48,8 +53,8 @@ function App() {
                     Shop
                 </Link>
                 <Link className="nav-link" to="/cart">
-                    Cart ({currentCart.reduce((sum, item) => sum + item.qty, 0)}
-                    )
+                    Cart (
+                    {currentCart.reduce((sum, item) => sum + item.quantity, 0)})
                 </Link>
             </nav>
 
@@ -59,12 +64,9 @@ function App() {
                     path="/shop"
                     element={
                         <Shop
-                            currentCart={currentCart}
-                            handleIncrease={handleIncrease}
-                            handleDecrease={handleDecrease}
                             addToCart={addToCart}
-                            quantities={quantities}
-                            setQuantities={setQuantities}
+                            products={products}
+                            setProducts={setProducts}
                         />
                     }
                 />
@@ -75,6 +77,7 @@ function App() {
                             currentCart={currentCart}
                             handleIncrease={handleIncrease}
                             handleDecrease={handleDecrease}
+                            setCart={setCart}
                         />
                     }
                 />

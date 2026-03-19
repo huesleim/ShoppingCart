@@ -1,15 +1,39 @@
-function Cart({ currentCart, handleIncrease, handleDecrease }) {
+import { useEffect } from "react";
+function Cart({ currentCart, handleIncrease, handleDecrease, setCart }) {
+    useEffect(() => {
+        setCart((prev) => prev.filter((item) => item.quantity > 0));
+    }, [setCart]);
+
     const renderCart = () => {
-        return currentCart.map((p) => (
-            <div className="cart-element" key={p.id}>
-                <img src={p.image} alt={p.title} />
-                <h3>{p.title}</h3>
-                <p>${p.price}</p>
-                <p>Qty: {p.qty}</p>
+        return currentCart.map((product) => (
+            <div className="cart-element" key={product.id}>
+                <img src={product.image} alt={product.title} />
+                <h3>{product.title}</h3>
+                <p>${product.price}</p>
+                <p>Qty: {product.quantity}</p>
                 <div className="qtt-picker">
-                    <button onClick={() => handleDecrease(p.id)}> - </button>
-                    <input type="text" value={quantities[p.id] ?? 0} readOnly />
-                    <button onClick={() => handleIncrease(p.id)}> + </button>
+                    <button onClick={() => handleDecrease(product.id)}>
+                        {" "}
+                        -{" "}
+                    </button>
+                    <input
+                        type="text"
+                        value={product.quantity}
+                        onChange={(e) => {
+                            const newQty = parseInt(e.target.value, 10) || 0;
+                            setCart((prev) =>
+                                prev.map((item) =>
+                                    item.id === product.id
+                                        ? { ...item, quantity: newQty }
+                                        : item,
+                                ),
+                            );
+                        }}
+                    />
+                    <button onClick={() => handleIncrease(product.id)}>
+                        {" "}
+                        +{" "}
+                    </button>
                 </div>
             </div>
         ));
